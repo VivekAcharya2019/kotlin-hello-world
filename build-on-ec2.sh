@@ -108,6 +108,14 @@ fi
 # Make gradlew executable
 chmod +x gradlew
 
+# Download Gradle wrapper JAR if missing
+if [ ! -f "gradle/wrapper/gradle-wrapper.jar" ]; then
+    echo "Step 10.5: Downloading Gradle wrapper JAR..."
+    mkdir -p gradle/wrapper
+    wget -q https://raw.githubusercontent.com/gradle/gradle/v8.2.0/gradle/wrapper/gradle-wrapper.jar -O gradle/wrapper/gradle-wrapper.jar
+    echo "Gradle wrapper JAR downloaded successfully"
+fi
+
 # Create local.properties with SDK path
 echo "Step 11: Creating local.properties..."
 echo "sdk.dir=$ANDROID_SDK_ROOT" > local.properties
